@@ -15,3 +15,6 @@ Source: 365_Day_Goal_System_2027_Workbook.docx, credited to Dr. Faith Mba. Eleve
 
 ## Principles
 Preserve the questions. Make answering comfortable. Keep setup light. Keep old years and reviews. Distinguish draft answers from explicitly completed chapters. Provide export and backup.
+
+## Document exports
+The Download & backup dialog prepares a real PDF and an editable DOCX locally in the browser. Both use a cover, contents, chapter hierarchy, question/answer grouping and page numbers. Default is answered questions only; the visitor can include unanswered questions. Every saved goal and review for the selected year is collected. Fonts and generation libraries are self-hosted and lazy-loaded. Backups and the HTML edition remain available.
