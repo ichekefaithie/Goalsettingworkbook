@@ -24,3 +24,6 @@ The user approved all proposed experience upgrades and specifically requested re
 
 ## Approved book edition
 The cover title is The book of my life, with the exact line “Here, you’re the main character.” Four chapters group all eleven original workbook sections. Users write directly on quiet paper pages; no activity tabs or Write/Read modes. Preserve source wording, with only small clarity edits. The year is selectable from 1900 to 2200; each edition keeps its own answers. Page position is convenience metadata and does not create a new historical content version.
+
+## Written pages and reading volume
+Answered pages return as typeset reading pages with a quiet Edit action. No layout changes occur while typing; Done writing or leaving a page settles the presentation. Empty fields and examples disappear from reading. Read my book compiles all saved goals and dated reviews into the four original parts, omitting unanswered material and preserving literal user prose. Contextual layouts distinguish values, priorities, measures and milestones. Each year stores independent per-chapter bookmarks including the active goal or review. Chapters indicate Taking shape or Written automatically; annual plans and recurring review completion are distinguished. Reading and navigation never rewrite answers or generate historical content revisions.

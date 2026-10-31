@@ -2,7 +2,7 @@
 const cloud={ready:false,revision:0,saving:false,pending:false,timer:null,message:'Saved on this device',baseSignature:'',conflict:null};
 const META_KEY=KEY+'-account';
 let cloudMeta={};try{cloudMeta=JSON.parse(localStorage.getItem(META_KEY)||'{}');}catch{}
-function signature(value){return JSON.stringify(Object.fromEntries(Object.entries(value.years).map(([year,w])=>[year,Object.fromEntries(Object.entries(w).filter(([k])=>!['activeGoal','activeWeekly','activeReset','lastChapter','completed','bookPages'].includes(k)))])));}
+function signature(value){return JSON.stringify(Object.fromEntries(Object.entries(value.years).map(([year,w])=>[year,Object.fromEntries(Object.entries(w).filter(([k])=>!['activeGoal','activeWeekly','activeReset','lastChapter','completed','bookPages','bookmarks','bookmarkPart'].includes(k)))])));}
 function userHasNotes(value){return Object.values(value.years).some(w=>CHAPTERS.some((_,i)=>draft(i,w)));}
 function rememberCloud(sig){cloud.baseSignature=sig;try{localStorage.setItem(META_KEY,JSON.stringify({revision:cloud.revision,signature:sig}));}catch{}cloudMeta={revision:cloud.revision,signature:sig};}
 const deviceSave=save;
