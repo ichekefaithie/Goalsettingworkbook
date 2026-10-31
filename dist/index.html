@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ef"><meta name="description" content="Your 365-Day Goal System, made comfortable. Reflect, plan and return to what matters, one chapter at a time.">
+  <title>365 — A year on your terms</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='%23b83c24'/%3E%3Ctext x='40' y='53' text-anchor='middle' font-family='Georgia' font-size='38' fill='%23fffaf1'%3E365%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workbook</a>
+  <aside class="sidebar" id="sidebar" aria-label="Workbook contents"></aside>
+  <div class="shell">
+    <header class="topbar">
+      <div class="top-left"><button class="icon-button menu-button" id="menuButton" aria-label="Open workbook contents" aria-expanded="false"></button><button class="breadcrumb" data-nav="home">My workbook <span>/</span> <strong id="breadcrumb">Overview</strong></button></div>
+      <div class="top-actions"><span class="saved" id="saved" role="status"></span><button class="year-button" id="yearButton" aria-label="Choose workbook year"></button><button class="icon-button export-top" id="exportButton" aria-label="Download and back up workbook"></button></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+</body>
+</html>
