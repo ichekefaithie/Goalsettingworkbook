@@ -11,3 +11,6 @@ Signature: a typographic year folio with an orbital line and chapter markers. It
 Motion: 180ms control feedback, a short toast on chapter completion, reduced-motion support. No entrance choreography that delays writing.
 
 States: drafts, completed sections, storage failure, empty goal lists, new review, completed review, import validation and year switching. Accessible labels, focus, 44px targets and at least 16px mobile input text. Saved-on-device disclosure and export remain discoverable.
+
+## Guided edition
+Keep the approved paper, serif and vermilion identity. Remove chapter numbers, completion checkboxes and progress strips from the working interface. Use short named activities with horizontally scrollable text tabs, visible examples, roomy writing fields, and optional whole-section and reading views. Context comes from real earlier answers. The Download action is always labelled and visible in the header. Earlier versions live in the rail and section utility row.

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import fs from 'node:fs';
+import { workbookAPI } from '../server/workbook-api.ts';
+const sqlite=new DatabaseSync(':memory:');sqlite.exec(fs.readFileSync('drizzle/0000_naive_the_initiative.sql','utf8').replaceAll('--> statement-breakpoint',''));
+function statement(sql,params=[]){return {sql,params,bind(...p){return statement(sql,p)},async first(){return sqlite.prepare(sql).get(...params)||null},async all(){return {results:sqlite.prepare(sql).all(...params)}},async run(){const result=sqlite.prepare(sql).run(...params);return {meta:{changes:Number(result.changes)}}}};}
+const db={prepare:statement,async batch(statements){sqlite.exec('BEGIN');try{const rows=statements.map(s=>{const query=sqlite.prepare(s.sql);if(/RETURNING/i.test(s.sql))return {results:query.all(...s.params)};const r=query.run(...s.params);return {results:[],meta:{changes:Number(r.changes)}}});sqlite.exec('COMMIT');return rows}catch(e){sqlite.exec('ROLLBACK');throw e}}};
+const files=new Map(),bucket={async put(key,bytes,meta){files.set(key,{bytes,meta})},async get(key){const f=files.get(key);if(!f)return null;return {body:f.bytes,size:f.bytes.byteLength,writeHttpMetadata(h){h.set('Content-Type',f.meta.httpMetadata.contentType);h.set('Content-Disposition',f.meta.httpMetadata.contentDisposition)}}}};
+const env={DB:db,BUCKET:bucket};const content={version:1,year:2027,years:{2027:{goals:[],domains:Array.from({length:7},()=>({})),weekly:[],resets:[],completed:[],baseline:[]}}};
+const request=(path,method='GET',body,user='alice',type='application/json')=>new Request('https://example.test'+path,{method,headers:{...(user?{'oai-authenticated-user-id':user}:{}),'Content-Type':type},...(body!==undefined?{body:typeof body==='string'?body:JSON.stringify(body)}:{})});
+let response=await workbookAPI(request('/api/workbook','GET',undefined,null),env);assert.equal(response.status,401);
+response=await workbookAPI(request('/api/workbook','PUT',{revision:0,content}),env);assert.equal((await response.json()).revision,1);
+const changed=structuredClone(content);changed.years[2027].goals=[{canvas:['A real goal']}];
+response=await workbookAPI(request('/api/workbook','PUT',{revision:1,content:changed}),env);assert.equal((await response.json()).revision,2);
+response=await workbookAPI(request('/api/workbook','PUT',{revision:1,content}),env);assert.equal(response.status,409,'Stale device cannot replace newer notes');
+response=await workbookAPI(request('/api/workbook','GET',undefined,'bob'),env);assert.equal((await response.json()).content,null,'Separate accounts cannot read each other');
+response=await workbookAPI(request('/api/history/1'),env);assert.deepEqual((await response.json()).content,content,'Earlier answers are recoverable');
+response=await workbookAPI(request('/api/history/1','GET',undefined,'bob'),env);assert.equal(response.status,404);
+response=await workbookAPI(request('/api/exports?format=pdf&year=2027','POST','%PDF-1.7\nTest export','alice','application/pdf'),env);assert.equal(response.status,200);const file=await response.json();assert.ok(file.url.startsWith('/api/exports/'));
+response=await workbookAPI(request(file.url),env);assert.equal(response.status,200);assert.equal(response.headers.get('Content-Type'),'application/pdf');assert.match(response.headers.get('Content-Disposition'),/attachment; filename="My-2027-Goal-Workbook.pdf"/);assert.equal(await response.text(),'%PDF-1.7\nTest export');
+response=await workbookAPI(request(file.url,'GET',undefined,'bob'),env);assert.equal(response.status,404,'Downloads are account-private');
+response=await workbookAPI(request('/api/exports?format=json&year=2027','POST',content),env);assert.equal(response.status,200);
+response=await workbookAPI(new Request('https://example.test/api/workbook',{method:'PUT',headers:{'oai-authenticated-user-id':'alice',Origin:'https://unrelated.test'},body:JSON.stringify({revision:2,content})}),env);assert.equal(response.status,403);
+console.log('PASS: private account saving, revision conflicts, history, cross-account isolation, PDF attachment downloads, backups and same-origin writes.');
