@@ -21,3 +21,6 @@ The clearly labelled Download action in the desktop and mobile header prepares a
 
 ## Guided edition
 The user approved all proposed experience upgrades and specifically requested removing the exam feeling, clearer prompts and example placeholders. Unnumbered activities group related prompts without question counts. Examples remain visible while typing. Write/Read views and See everything give choice. Priority areas, goal outcomes and prior weekly intentions carry into related activities. Home adapts once goals exist and surfaces a weekly focus, milestone and personal commitment. Every existing answer path remains intact. Cloud revision checks protect concurrent edits and prompt before replacing a conflicting copy.
+
+## Approved book edition
+The cover title is The book of my life, with the exact line “Here, you’re the main character.” Four chapters group all eleven original workbook sections. Users write directly on quiet paper pages; no activity tabs or Write/Read modes. Preserve source wording, with only small clarity edits. The year is selectable from 1900 to 2200; each edition keeps its own answers. Page position is convenience metadata and does not create a new historical content version.
