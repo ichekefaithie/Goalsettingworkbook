@@ -25,3 +25,13 @@ assert.equal(run('validBookmark(1).page'),3);assert.equal(run('validBookmark(3).
 run('state.years[2028]=fresh();state.year=2028;');assert.equal(run('validBookmark(1)'),null);run('state.year=2027;');assert.equal(run('validBookmark(1).page'),3);
 run("workbook().days=Array(7).fill('Plan');workbook().commitment=Array(5).fill('Promise');");assert.equal(run('partStatus(3)'),'Plans written');
 console.log('PASS: completion, partial chapters, all goals/reviews, safe literal prose, non-mutating preview, per-chapter and per-year bookmarks.');
+run(fs.readFileSync('public/library.js','utf8').replace("if(!location.hash||location.hash==='#library')route='library';render();",''));
+const contents=run('bookContents()');
+assert.deepEqual([...contents.matchAll(/data-open-unit="(\d+)"/g)].map(m=>Number(m[1])),Array.from({length:11},(_,i)=>i),'all source sections must remain visible in workbook order');
+assert.ok(contents.includes('Your 2026 reflection'));
+assert.ok(contents.includes('Reflect on each week of 2027'));
+assert.ok(!contents.includes('Life-domain audit'));
+run("workbook().bookTitle='<img onerror=alert(1)>'; ");
+const library=run('libraryHome()');assert.ok(library.includes('&lt;img'));assert.ok(library.includes('data-open-book="2027"')&&library.includes('data-open-book="2028"'));
+assert.ok(run('home()').includes('&lt;img'));
+console.log('PASS: library books, literal titles, eleven-section source order and distinct reflection/review years.');
